@@ -2,7 +2,7 @@
   "description": "SaaS multi-tenant executável localmente para secretaria municipal de saúde: população, série de casos, estoque e equipes entram, saem gatilhos por semana epidemiológica, lista de revisão do plano e alerta de estoque, com fonte e data em cada projeção e aviso de que projeção não é certeza. Caso fonte: projeção InfoDengue-Mosqlimate de cerca de 866 mil casos prováveis na temporada 2026/2027.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
