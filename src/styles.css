@@ -30,6 +30,10 @@
     --subtitulo: clamp(1.4rem, 3vw, 2rem);
     --altura-linha: 1.55;
     --sombra: 0 10px 30px rgba(0, 0, 0, 0.14);
+    --titulo-lateral: clamp(1.7rem, 2.6vw, 2.3rem);
+    --texto-lateral: 1.05rem;
+    --altura-tela: 100vh;
+    --skeleton-altura: 6rem;
   }
 }
 
@@ -305,10 +309,10 @@
 .sidebar { border-inline-end: 4px solid var(--primaria); }
 @media (min-width: 64rem) {
   body { display: grid; grid-template-columns: 20rem minmax(0, 1fr); }
-  .topo { min-height: 100vh; min-width: 0; overflow-wrap: break-word; }
-  .topo h1 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); max-width: none; }
-  .topo h1 span { font-size: 1.05rem; }
-  .topo-sub { font-size: 1rem; }
+  .topo { min-height: var(--altura-tela); min-width: 0; overflow-wrap: break-word; }
+  .topo h1 { font-size: var(--titulo-lateral); max-width: none; }
+  .topo h1 span { font-size: var(--texto-lateral); }
+  .topo-sub { font-size: var(--texto); }
   .topo-nav { flex-direction: column; align-items: stretch; }
   .coluna { min-width: 0; }
 }
@@ -333,5 +337,5 @@
 }
 
 /* Estado carregando sem salto de layout (A95). */
-.carregando .skeleton { min-height: 6rem; border: 1px dashed var(--linha); border-radius: var(--raio); padding: var(--espaco-2); }
+.carregando .skeleton { min-height: var(--skeleton-altura); border: 1px dashed var(--linha); border-radius: var(--raio); padding: var(--espaco-2); }
 @media (prefers-reduced-motion: reduce) { .carregando .skeleton { animation: none; } }
