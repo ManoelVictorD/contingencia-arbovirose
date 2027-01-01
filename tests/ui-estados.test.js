@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { avaliar } from '../src/lib/regras.js';
 import { EXEMPLO } from '../src/lib/dados.js';
-import { montarErros, montarResultado, montarSalvos } from '../src/ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from '../src/ui.js';
 import { montarRelatorio } from '../src/lib/relatorio.js';
 
 describe('ui do resultado', () => {
@@ -63,5 +63,15 @@ describe('ui do resultado', () => {
     expect(texto).toContain('31/03/2027');
     expect(montarRelatorio(EXEMPLO, null)).toBe('');
     expect(montarRelatorio(EXEMPLO, { ok: false })).toBe('');
+  });
+});
+
+describe('estado carregando', () => {
+  it('loading skeleton com aria-busy, vazio e erro com recuperacao', () => {
+    const node = montarCarregando(document);
+    expect(node.getAttribute('aria-busy')).toBe('true');
+    expect(node.textContent).toContain('Carregando');
+    expect(montarSalvos(document, []).textContent).toContain('Nenhuma');
+    expect(montarErros(document, ['populacao']).textContent).toContain('Falta responder');
   });
 });

@@ -116,6 +116,14 @@ export function montarSalvos(doc, casos, callbacks = {}) {
   return raiz;
 }
 
+export function montarCarregando(doc) {
+  const caixa = el(doc, 'div', 'carregando');
+  caixa.setAttribute('role', 'status');
+  caixa.setAttribute('aria-busy', 'true');
+  caixa.append(el(doc, 'p', 'skeleton', 'Carregando a conferência da semana epidemiológica...'));
+  return caixa;
+}
+
 export function montarErros(doc, erros) {
   const caixa = el(doc, 'div', 'erros');
   caixa.setAttribute('role', 'alert');
